@@ -4,42 +4,55 @@
         xmlns:views="using:XPenMac.Views"
         x:Class="XPenMac.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/xpen.ico"
         Title="XPen"
         Width="1280" Height="800"
         MinWidth="800" MinHeight="600">
 
-    <!-- macOS native menu bar (falls back gracefully on other platforms) -->
+    <!-- KeyBindings work cross-platform (Ctrl on Windows, Cmd on macOS via Avalonia) -->
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+N" Command="{Binding NewEventCommand}" />
+        <KeyBinding Gesture="Ctrl+O" Command="{Binding OpenFileCommand}" />
+        <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" />
+        <KeyBinding Gesture="Ctrl+Shift+S" Command="{Binding SaveAsCommand}" />
+        <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+        <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+        <KeyBinding Gesture="Ctrl+P" Command="{Binding PrintCommand}" />
+        <KeyBinding Gesture="Ctrl+Add"      Command="{Binding ZoomInCommand}" />
+        <KeyBinding Gesture="Ctrl+Subtract" Command="{Binding ZoomOutCommand}" />
+        <KeyBinding Gesture="Ctrl+D0"       Command="{Binding FitMapCommand}" />
+    </Window.KeyBindings>
+
+    <!-- macOS native menu bar (Gesture labels shown to macOS users only) -->
     <NativeMenu.Menu>
         <NativeMenu>
             <NativeMenuItem Header="File">
                 <NativeMenuItem.Menu>
                     <NativeMenu>
-                        <NativeMenuItem Header="New…"            Gesture="Cmd+N"       Command="{Binding NewEventCommand}" />
-                        <NativeMenuItem Header="Open…"           Gesture="Cmd+O"       Command="{Binding OpenFileCommand}" />
+                        <NativeMenuItem Header="New…"        Command="{Binding NewEventCommand}" />
+                        <NativeMenuItem Header="Open…"       Command="{Binding OpenFileCommand}" />
                         <NativeMenuItemSeparator />
-                        <NativeMenuItem Header="Save"            Gesture="Cmd+S"       Command="{Binding SaveCommand}" />
-                        <NativeMenuItem Header="Save As…"        Gesture="Cmd+Shift+S" Command="{Binding SaveAsCommand}" />
+                        <NativeMenuItem Header="Save"        Command="{Binding SaveCommand}" />
+                        <NativeMenuItem Header="Save As…"    Command="{Binding SaveAsCommand}" />
                         <NativeMenuItemSeparator />
-                        <NativeMenuItem Header="Print…"          Gesture="Cmd+P"       Command="{Binding PrintCommand}" />
-                        <NativeMenuItem Header="Export PDF…"     Gesture="Cmd+Shift+P" Command="{Binding ExportPdfCommand}" />
+                        <NativeMenuItem Header="Print…"      Command="{Binding PrintCommand}" />
+                        <NativeMenuItem Header="Export PDF…" Command="{Binding ExportPdfCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
             </NativeMenuItem>
             <NativeMenuItem Header="Edit">
                 <NativeMenuItem.Menu>
                     <NativeMenu>
-                        <NativeMenuItem Header="Undo" Gesture="Cmd+Z"       Command="{Binding UndoCommand}" />
-                        <NativeMenuItem Header="Redo" Gesture="Cmd+Shift+Z" Command="{Binding RedoCommand}" />
+                        <NativeMenuItem Header="Undo" Command="{Binding UndoCommand}" />
+                        <NativeMenuItem Header="Redo" Command="{Binding RedoCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
             </NativeMenuItem>
             <NativeMenuItem Header="View">
                 <NativeMenuItem.Menu>
                     <NativeMenu>
-                        <NativeMenuItem Header="Zoom In"  Gesture="Cmd+Equal" Command="{Binding ZoomInCommand}" />
-                        <NativeMenuItem Header="Zoom Out" Gesture="Cmd+Minus" Command="{Binding ZoomOutCommand}" />
-                        <NativeMenuItem Header="Fit Map"  Gesture="Cmd+0"     Command="{Binding FitMapCommand}" />
+                        <NativeMenuItem Header="Zoom In"  Command="{Binding ZoomInCommand}" />
+                        <NativeMenuItem Header="Zoom Out" Command="{Binding ZoomOutCommand}" />
+                        <NativeMenuItem Header="Fit Map"  Command="{Binding FitMapCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
             </NativeMenuItem>
@@ -55,15 +68,15 @@
                 BorderThickness="0,0,0,1"
                 Height="40">
             <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                <Button Command="{Binding OpenFileCommand}"  ToolTip.Tip="Open (⌘O)" Padding="8,4">📂</Button>
-                <Button Command="{Binding SaveCommand}"      ToolTip.Tip="Save (⌘S)" Padding="8,4">💾</Button>
+                <Button Command="{Binding OpenFileCommand}"  ToolTip.Tip="Open (Ctrl+O)" Padding="8,4">📂</Button>
+                <Button Command="{Binding SaveCommand}"      ToolTip.Tip="Save (Ctrl+S)" Padding="8,4">💾</Button>
                 <Separator Width="1" Height="24" Background="#C0C0C0" Margin="4,0"/>
-                <Button Command="{Binding UndoCommand}"      ToolTip.Tip="Undo (⌘Z)"   Padding="8,4">↩</Button>
-                <Button Command="{Binding RedoCommand}"      ToolTip.Tip="Redo (⌘⇧Z)"  Padding="8,4">↪</Button>
+                <Button Command="{Binding UndoCommand}"  ToolTip.Tip="Undo (Ctrl+Z)"  Padding="8,4">↩</Button>
+                <Button Command="{Binding RedoCommand}"  ToolTip.Tip="Redo (Ctrl+Y)"  Padding="8,4">↪</Button>
                 <Separator Width="1" Height="24" Background="#C0C0C0" Margin="4,0"/>
-                <Button Command="{Binding ZoomInCommand}"    ToolTip.Tip="Zoom In"  Padding="8,4">🔍+</Button>
-                <Button Command="{Binding ZoomOutCommand}"   ToolTip.Tip="Zoom Out" Padding="8,4">🔍−</Button>
-                <Button Command="{Binding FitMapCommand}"    ToolTip.Tip="Fit Map (⌘0)" Padding="8,4">⬛</Button>
+                <Button Command="{Binding ZoomInCommand}"  ToolTip.Tip="Zoom In"  Padding="8,4">🔍+</Button>
+                <Button Command="{Binding ZoomOutCommand}" ToolTip.Tip="Zoom Out" Padding="8,4">🔍−</Button>
+                <Button Command="{Binding FitMapCommand}"  ToolTip.Tip="Fit Map"  Padding="8,4">⬛</Button>
             </StackPanel>
         </Border>
 
@@ -87,7 +100,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Course / control list sidebar -->
+            <!-- Course list sidebar -->
             <Border Grid.Column="0"
                     BorderBrush="#D0D0D0"
                     BorderThickness="0,0,1,0">
@@ -102,13 +115,12 @@
                 </DockPanel>
             </Border>
 
-            <!-- Drag handle -->
             <GridSplitter Grid.Column="1"
                           Width="4"
                           HorizontalAlignment="Stretch"
                           Background="#E0E0E0"/>
 
-            <!-- Map canvas (Skia-painted) -->
+            <!-- Skia map canvas -->
             <views:MapCanvas Grid.Column="2"
                              DataContext="{Binding MapCanvasViewModel}"/>
         </Grid>
