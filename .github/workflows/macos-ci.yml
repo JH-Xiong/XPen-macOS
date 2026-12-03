@@ -1,0 +1,50 @@
+name: macOS CI
+
+on:
+  push:
+    branches: [macos-port, main]
+  pull_request:
+    branches: [macos-port, main]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    name: Build on macOS (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-14, macos-13]   # arm64 (Apple Silicon) + x86_64
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore src/XPenMac/XPenMac.csproj
+
+      - name: Build (Release)
+        run: dotnet build src/XPenMac/XPenMac.csproj -c Release --no-restore
+
+      - name: Publish self-contained .app
+        run: |
+          dotnet publish src/XPenMac/XPenMac.csproj \
+            -c Release \
+            -r ${{ matrix.runner == 'macos-14' && 'osx-arm64' || 'osx-x64' }} \
+            --self-contained \
+            -o publish/${{ matrix.runner == 'macos-14' && 'osx-arm64' || 'osx-x64' }}
+
+      - name: Headless smoke test (map model + Skia offscreen render)
+        run: |
+          dotnet test src/MapModel/Map_Skia.Tests/Map_Skia.Tests.csproj -c Release \
+            --filter "FullyQualifiedName~Skia"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XPenMac-${{ matrix.runner }}
+          path: publish/
+          retention-days: 14
