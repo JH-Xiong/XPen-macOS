@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <!-- app.manifest is used on Windows only; on macOS it is ignored -->
+    <ApplicationManifest Condition="$([MSBuild]::IsOsPlatform('Windows'))">app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AssemblyName>XPenMac</AssemblyName>
+    <RootNamespace>XPenMac</RootNamespace>
+    <Version>1.0.0</Version>
+    <Description>XPen macOS – orienteering course-setting software</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <!--
+      Uncomment for diagnostics / hot-reload during development:
+      <PackageReference Include="Avalonia.Diagnostics" />
+    -->
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" />
+  </ItemGroup>
+
+  <!-- Shared core projects (no Windows dependencies) -->
+  <ItemGroup>
+    <!-- Graphics abstraction layer (IGraphicsTarget, net10.0 TFM is cross-platform) -->
+    <ProjectReference Include="..\MapModel\Graphics2D\Graphics2D.csproj" />
+    <!-- Core map model: OCAD/OpenMapper parsing, symbol rendering -->
+    <ProjectReference Include="..\MapModel\MapModel\MapModel.csproj" />
+    <!-- Skia rendering backend (macOS-compatible) -->
+    <ProjectReference Include="..\MapModel\Map_SkiaStd\Map_SkiaStd.csproj" />
+  </ItemGroup>
+
+</Project>

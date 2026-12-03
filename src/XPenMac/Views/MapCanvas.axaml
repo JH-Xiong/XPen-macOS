@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="using:XPenMac.ViewModels"
+             x:Class="XPenMac.Views.MapCanvas"
+             x:DataType="vm:MapCanvasViewModel"
+             ClipToBounds="True"
+             Background="#404040">
+
+    <!-- The Skia canvas is painted in the code-behind via OnPaintSurface.
+         Pan/zoom gestures are wired up in the constructor. -->
+
+    <Panel>
+        <!-- Placeholder shown before a file is loaded -->
+        <TextBlock IsVisible="{Binding !HasMap}"
+                   Text="Open a .xpen or .ppen file to begin"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Foreground="#A0A0A0"
+                   FontSize="16"/>
+    </Panel>
+
+</UserControl>
